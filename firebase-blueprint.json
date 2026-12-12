@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "Salon grooming service item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "enum": ["haircuts", "beard", "facial", "grooming"] },
+        "nameEn": { "type": "string", "maxLength": 150 },
+        "nameAm": { "type": "string", "maxLength": 150 },
+        "descriptionEn": { "type": "string", "maxLength": 500 },
+        "descriptionAm": { "type": "string", "maxLength": 500 },
+        "priceEtb": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "nameEn", "priceEtb", "durationMin", "active"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer grooming appointment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100 },
+        "referenceCode": { "type": "string", "maxLength": 30 },
+        "serviceId": { "type": "string", "maxLength": 100 },
+        "serviceNameEn": { "type": "string", "maxLength": 150 },
+        "serviceNameAm": { "type": "string", "maxLength": 150 },
+        "priceEtb": { "type": "number" },
+        "date": { "type": "string", "maxLength": 30 },
+        "timeSlot": { "type": "string", "maxLength": 30 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "phoneNumber": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 150 },
+        "specialRequests": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined", "cancelled", "completed"] },
+        "internalNotes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "referenceCode", "serviceId", "date", "timeSlot", "customerName", "phoneNumber", "status"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Hairstyle and grooming lookbook photograph",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100 },
+        "titleEn": { "type": "string", "maxLength": 150 },
+        "titleAm": { "type": "string", "maxLength": 150 },
+        "category": { "type": "string", "maxLength": 100 },
+        "captionEn": { "type": "string", "maxLength": 300 },
+        "captionAm": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "imageFocus": { "type": "string", "maxLength": 50 },
+        "aspectClass": { "type": "string", "enum": ["tall", "wide", "square"] },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "titleEn", "category", "imageUrl"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Studio configuration and details",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 100 },
+        "amharicName": { "type": "string", "maxLength": 100 },
+        "locationEn": { "type": "string", "maxLength": 150 },
+        "locationAm": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "whatsappNumber": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 150 },
+        "developerGithub": { "type": "string", "maxLength": 200 },
+        "developerEmail": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["businessName", "phone"]
+    },
+    "Availability": {
+      "title": "Availability",
+      "description": "Salon opening hours and slot configuration",
+      "type": "object",
+      "properties": {
+        "slotDurationMin": { "type": "number" },
+        "openingTime": { "type": "string", "maxLength": 20 },
+        "closingTime": { "type": "string", "maxLength": 20 }
+      },
+      "required": ["slotDurationMin"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator user record",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 150 },
+        "role": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Active and inactive grooming services catalog"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer appointment requests and scheduling records"
+    },
+    "/gallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Salon lookbook photographs"
+    },
+    "/settings/{settingsId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Business settings and contact info"
+    },
+    "/availability/{availabilityId}": {
+      "schema": { "$ref": "#/entities/Availability" },
+      "description": "Opening hours and slot duration"
+    },
+    "/admin_users/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrator database records"
+    }
+  }
+}
